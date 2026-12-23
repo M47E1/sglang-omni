@@ -5,6 +5,7 @@ All notable changes to Voxt. The format follows [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- **App enhancement rules from the command line**: `Voxt app-enhancement rules` prints your App enhancement groups as JSON, and `Voxt app-enhancement rules set [--merge] FILE` replaces or merges groups while Voxt runs, so a script or an agent can update per-app rules without a restart. The next dictation uses the new rules immediately, and an unsaved edit in the App enhancement page is never overwritten.
 - **Personal dictionary from the command line**: `Voxt dictionary notes` prints the personal dictionary's Markdown and `Voxt dictionary notes set FILE` replaces it while Voxt runs, so a script or an agent can update it without a restart. The next dictation uses the new text. An unsaved edit in the Dictionary page is never overwritten.
 - **Tasks with DeepSeek Harness**: Turn on Tasks in Settings → Experimental to start a task by voice, check progress in the floating panel and insert the result in the original text field. Tasks are off by default.
 - **Clear all sessions** from the session row, menu bar or Dock. Voxt asks for confirmation before discarding drafts and keeps your saved history.
@@ -50,6 +51,7 @@ All notable changes to Voxt. The format follows [Keep a Changelog](https://keepa
 ### 中文
 
 #### 新增
+- **从命令行读写应用增强规则**：`Voxt app-enhancement rules` 以 JSON 输出当前应用增强分组，`Voxt app-enhancement rules set [--merge] FILE` 可在 Voxt 运行时整份替换或按分组 ID 合并更新，脚本或 Agent 更新后无需重启，下一次听写立即生效。应用增强页里尚未保存的编辑不会被覆盖。
 - **从命令行读写个人词典**：`Voxt dictionary notes` 输出个人词典的 Markdown，`Voxt dictionary notes set FILE` 在 Voxt 运行时替换它，脚本或 Agent 更新后不用重启，下一次听写就会用上。词典页里还没保存的编辑不会被覆盖。
 - **使用 DeepSeek Harness 执行任务**。在「设置 → 实验功能」中开启后，你可以用语音交代任务，在浮窗里查看进度，再把结果插回原来的输入框。此功能默认关闭。
 - **清空所有会话**。在会话栏、菜单栏或程序坞菜单中清空会话。确认后会丢弃未发送的草稿，保留已保存的历史记录。
