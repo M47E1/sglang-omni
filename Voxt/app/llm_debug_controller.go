@@ -29,8 +29,6 @@ const llmDebugTimeout = 2 * time.Minute
 type llmDebugUI struct {
 	model, preset      string // the menus' choices, by title
 	filled             string // the preset the prompt was filled from
-	filledGroup        string // App enhancement group id loaded into prompt, if any
-	filledPrompt       string // saved prompt baseline when filled
 	prompt             string // as edited here
 	input, instruction string
 }
@@ -152,9 +150,6 @@ func (a *app) useLLMDebugPrompt(p llmDebugPreset) {
 		if a.aeUI.editFor == p.group {
 			a.aeUI.prompt = v
 		}
-		if a.llmDbg.filledGroup == p.group {
-			a.llmDbg.filledPrompt = v
-		}
 	} else {
 		u := a.fui(p.feature)
 		u.prompt, u.promptDirty = v, true
@@ -190,8 +185,7 @@ func (a *app) prepareLLMDebug() {
 	}
 	if u.filled != u.preset {
 		p := presets[slices.Index(titles, u.preset)]
-		saved := a.savedPrompt(p)
-		u.prompt, u.filled, u.filledGroup, u.filledPrompt, u.res = saved, u.preset, p.group, saved, nil
+		u.prompt, u.filled, u.res = a.savedPrompt(p), u.preset, nil
 	}
 }
 
